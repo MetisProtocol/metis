@@ -96,7 +96,7 @@ contract MSCMulti is Ownable {
     }
 
     /**
-     * @dev commit funds to the contract. participants can keep committing after the pledge ammount is reached
+     * @dev commit funds to the contract. participants can keep committing after the pledge amount is reached
      * @param amount amount of fund to commit
      * @param from the address of sender
      * The sender must authorized this contract to be the operator of senders account before committing
@@ -122,7 +122,7 @@ contract MSCMulti is Ownable {
     }
 
     /**
-     * @dev commit funds to the contract. participants can keep committing after the pledge ammount is reached
+     * @dev commit funds to the contract. participants can keep committing after the pledge amount is reached
      * @param amount amount of fund to commit
      * The sender must authorized this contract to be the operator of senders account before committing
      */
