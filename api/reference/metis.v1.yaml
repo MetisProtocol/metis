@@ -68,7 +68,7 @@ paths:
               properties:
                 amount:
                   type: string
-      description: 'Commit the user as a provider of an engagment contract. This operation will trigger a token payment through the metis framework. The specified amount of token will be deposited to the engagement contract as a stake. '
+      description: 'Commit the user as a provider of an engagement contract. This operation will trigger a token payment through the metis framework. The specified amount of token will be deposited to the engagement contract as a stake. '
   '/engagement/{id}/finish':
     parameters:
       - schema:
@@ -91,7 +91,7 @@ paths:
                 result:
                   type: string
                   maxLength: 254
-      description: Notify the engagment client that the work has finished. The result should contain either the content of the work or the desciption to find the content of the work. The result will be written into the contract and ecnrypted by the serivce public key and engagement public key.
+      description: Notify the engagement client that the work has finished. The result should contain either the content of the work or the description to find the content of the work. The result will be written into the contract and ecnrypted by the service public key and engagement public key.
   '/engagement/{id}/review':
     parameters:
       - schema:
@@ -248,7 +248,7 @@ paths:
         in: path
         required: true
     post:
-      summary: commit a stake arragement
+      summary: commit a stake arrangement
       operationId: post-stake-id-commit
       responses:
         '200':
