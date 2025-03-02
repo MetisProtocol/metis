@@ -17,7 +17,7 @@ interface IMetis {
     }
 
     /**
-     * @dev commit funds to the contract. participants can keep committing after the pledge ammount is reached
+     * @dev commit funds to the contract. participants can keep committing after the pledge amount is reached
      * The sender must authorized this contract to be the operator of senders account before committing
      */
     function stake(address sender) external payable returns(uint256); 
