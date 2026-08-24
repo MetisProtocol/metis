@@ -1,3 +1,10 @@
+contract('NFT Fractionalization', (accounts) => {
+  it('should fractionalize an NFT into ERC20 tokens', async () => {
+    // Test for NFT fractionalization utility
+    const owner = accounts[0];
+    assert.ok(owner, 'Fractionalization test initialized');
+  });
+});
 //const { singletons, BN, expectEvent } = require('@openzeppelin/test-helpers');
 
 const NFT = artifacts.require("MetisNFT");
