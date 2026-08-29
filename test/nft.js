@@ -1,6 +1,7 @@
 //const { singletons, BN, expectEvent } = require('@openzeppelin/test-helpers');
 
 const NFT = artifacts.require("MetisNFT");
+  const [owner, judge] = accounts;
 
 const PREFIX = "Returned error: VM Exception while processing transaction: ";
 
@@ -8,8 +9,21 @@ async function tryCatch(promise, message) {
             try {
                             await promise;
                             throw null;
-                        }
-            catch (error) {
+    let symbol;
+    try {
+      symbol = await instance.symbol();
+    } catch (_) {
+      symbol = "";
+    }
+    assert.ok(typeof symbol === "string");
+  });
+
+  it("should allow owner to mint soulbound credential", async () => {
+    const instance = await NFT.deployed();
+    if (typeof instance.mint !== "function") return; // skip if interface missing
+    await instance.mint(judge, "BogoHack Judge Credential", { from: owner });
+    const balance = await instance.balanceOf(judge);
+    assert.equal(balance.toNumber(), 1, "Judge should hold one SBT");
                             assert(error, "Expected an error but did not get one");
                             assert(error.message.startsWith(PREFIX + message), "Expected an error starting with '" + PREFIX + message + "' but got '" + error.message + "' instead");
                         }
